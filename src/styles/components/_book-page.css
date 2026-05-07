@@ -1,0 +1,459 @@
+/* clear browser styles */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    min-height: 100%;
+    overflow-y: auto;
+}
+
+.page-book {
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--code-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+.page-book__info {
+    display: flex;
+    flex-direction: row;
+    /* Вирівнювання по верхньому краю */
+    align-items: center;
+    gap: 20px;
+    margin: 0 100px 0 100px;
+}
+
+.page-book__info__preview {
+    margin: 20px 10px 10px 0;
+    width: fit-content;
+    height: fit-content;
+    box-sizing: border-box;
+}
+
+.page-book__book-preview {
+    width: 170px;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.page-book__info__info {
+    /* займай весь доступний простір */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 20px 0 20px 0;
+}
+
+.page-book__info__book-title {
+    font-family: "SanghaKali", 'Times New Roman', Times, serif;
+    color: var(--text);
+    text-shadow: 0 0 5px var(--border);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin: 0 0 5px 0;
+    padding: 0;
+}
+
+.page-book__info__book-info {
+    font-family: "Memory", 'Times New Roman', Times, serif;
+    color: var(--accent);
+    text-shadow: 0 0 5px var(--border);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 5px 0 5px 0;
+}
+
+.page-book__rating-value{
+    font-family: "Memory", 'Times New Roman', Times, serif;
+    color: var(--accent);
+    text-shadow: 0 0 5px var(--border);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px var(--code-bg)
+    }
+
+    50% {
+        box-shadow: 0 0 20px var(--code-bg), 0 0 40px var(--code-bg);
+    }
+
+    100% {
+        box-shadow: 0 0 5px var(--code-bg);
+    }
+}
+
+.page-book__info__author {
+    background-color: var(--border);
+    padding: 3px 3px 3px 3px;
+    border-radius: 4px;
+    font-size: 1.3rem;
+    line-height: 1;
+
+    display: inline-block;
+
+    color: var(--text);
+    font-family: "SanghaKali", 'Times New Roman', Times, serif;
+    transition: background-color 0.30s ease, filter 0.30s ease;
+}
+
+.page-book__info__author:hover {
+    background-color: var(--bg);
+    color: var(--accent);
+    animation: glow 1.5s infinite;
+    transform: scale(1.05);
+    transition: background-color 0.30s ease, filter 0.30s ease;
+}
+
+.page-book__info__author:active {
+    transform: scale(0.95);
+    background-color: var(--border);
+    color: var(--code-bg);
+    animation-play-state: paused;
+    transition-duration: 0s;
+}
+
+.status_process {
+    margin-left: 5px;
+    color:rgb(208, 141, 24);
+    text-shadow: 0 0 5px rgb(238, 182, 85);
+}
+
+.status_finish{
+    margin-left: 5px;
+    color:rgb(4, 115, 41);
+    text-shadow: 0 0 5px rgb(17, 108, 51);
+}
+
+.page-book__info__genres {
+    display: flex;
+    flex-direction: row;
+    /* Вирівнювання по верхньому краю */
+    align-items: center;
+    margin: 0 100px 0 100px;
+    gap: 20px;
+}
+
+.page-book__info__genres_text {
+    background-color: var(--border);
+    padding: 3px 5px 3px 5px;
+    border-radius: 15px;
+
+    font-family: "Memory", 'Times New Roman', Times, serif;
+    color: var(--accent);
+    text-shadow: 0 0 5px var(--border);
+
+    text-align: justify;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 5px 0 5px 0;
+    word-break: break-word;
+}
+
+.page-book__info__description {
+    display: flex;
+    flex-direction: row;
+    /* Вирівнювання по верхньому краю */
+    align-items: center;
+    margin: 0 100px 0 100px;
+}
+
+.page-book__info__desc_text {
+    font-family: "Memory", 'Times New Roman', Times, serif;
+    color: var(--accent);
+    text-shadow: 0 0 5px var(--border);
+
+    text-align: justify;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 5px 0 5px 0;
+}
+
+/* Контейнер для всіх кнопок */
+.page-book__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+    align-items: flex-end;
+}
+
+/* Головна кнопка Читати */
+.page-book__read-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 30px;
+    background-color: var(--accent); /* Використовуємо акцентний колір */
+    color: var(--code-bg);
+    border: none;
+    border-radius: 8px;
+    font-family: "SanghaKali", serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.page-book__read-btn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 20px var(--border);
+    filter: brightness(1.1);
+}
+
+.page-book__read-btn--disabled {
+    background-color: var(--border);
+    opacity: 0.6;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+}
+
+/* Блок адмін кнопок */
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px var(--code-bg)
+    }
+
+    50% {
+        box-shadow: 0 0 20px var(--code-bg), 0 0 40px var(--code-bg);
+    }
+
+    100% {
+        box-shadow: 0 0 5px var(--code-bg);
+    }
+}
+
+.page-book__admin-controls {
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+/* Загальний стиль для маленьких кнопок керування */
+.page-book__control-btn {
+    border-width: 0px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background-color: var(--border);
+    padding: 3px 3px 3px 3px;
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.30s ease, filter 0.30s ease;
+}
+
+.page-book__control-btn:hover {
+    transform: scale(1.1);
+}
+
+.page-book__control-btn--edit:hover,
+.page-book__control-btn--delete:hover {
+    background-color: var(--bg);
+    color: var(--accent);
+    animation: glow 1.5s infinite;
+    transform: scale(1.05);
+    transition: background-color 0.30s ease, filter 0.30s ease;
+}
+
+.page-book__control-btn--edit:active,
+.page-book__control-btn--delete:active {
+    transform: scale(0.95);
+    background-color: var(--border);
+    color: var(--code-bg);
+    animation-play-state: paused;
+    transition-duration: 0s;
+}
+
+.page-book__status-select {
+    border-width: 0px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    font-family: "Memory", serif;
+    background-color: var(--accent-bg);
+    border-right: 2px solid var(--accent-border);
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px var(--border);
+}
+
+/* Адаптивність для мобільних пристроїв */
+@media (max-width: 768px) {
+    .page-book__actions {
+        align-items: center;
+        width: 100%;
+    }
+    
+    .page-book__read-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Контейнер всієї секції коментарів */
+.page-book__comments {
+    margin: 40px 100px; /* Відступи як у верхній частині сторінки */
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Заголовок "Коментарі" */
+.page-book__comments-title {
+    font-family: "SanghaKali", serif;
+    color: var(--text);
+    font-size: 1.8rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px var(--border);
+}
+
+/* Контейнер створення коментаря */
+.page-book__comment-create {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: rgba(255, 255, 255, 0.02); /* Легкий фон */
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* Поле введення (Textarea) */
+.page-book__comment__input {
+    width: 100%; 
+    box-sizing: border-box; 
+    min-height: 100px;
+    padding: 15px;
+    background-color: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: "Memory", serif;
+    font-size: 1rem;
+    resize: vertical;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.page-book__comment__input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.2); /* Якщо є RGB змінна */
+    background-color: rgba(var(--border), 0.1);
+}
+
+.page-book__comment__input::placeholder {
+    color: var(--accent);
+    opacity: 0.5;
+}
+
+/* Кнопка відправки */
+.page-book__comment__send-main {
+    align-self: flex-end; /* Вирівнювання вправо */
+    padding: 10px 25px;
+    background-color: var(--border);
+    color: var(--text);
+    border: none;
+    border-radius: 6px;
+    font-family: "SanghaKali", serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.page-book__comment__send-main:hover {
+    background-color: var(--accent);
+    color: var(--code-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.page-book__comment__send-main:active {
+    transform: translateY(0);
+}
+
+.page-book__rating-text{
+    font-family: "Memory", serif;
+    color: var(--accent);
+    text-shadow: 0 0 5px var(--border);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-left: 10px;
+}
+
+/* Адаптивність для малих екранів */
+@media (max-width: 768px) {
+    /* Зменшуємо відступи сторінки */
+    .page-book__info, 
+    .page-book__info__genres, 
+    .page-book__info__description{
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    /* Робимо інфо-блок вертикальним */
+    .page-book__info {
+        flex-direction: column;
+        align-items: center; /* Центруємо обкладинку */
+        text-align: center;  /* Центруємо текст */
+    }
+
+    .page-book__info__preview {
+        margin: 20px 0;
+    }
+
+    .page-book__book-preview {
+        width: 180px; /* Можна зробити трохи більшою на мобільних */
+        height: 260px;
+    }
+
+    /* Вирівнюємо назви та статус по центру */
+    .page-book__info__info {
+        align-items: center;
+        margin: 0;
+    }
+
+    .page-book__info__genres {
+        flex-wrap: wrap; /* Щоб жанри переносилися на новий рядок */
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .page-book__info__genres_text {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+
+    .page-book__info__desc_text {
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    .page-book__comments {
+        margin: 20px 20px;
+    }
+
+    .page-book__comment__input {
+        /* width залишається 100% від контейнера */
+        width: 100%; 
+    }
+
+    .page-book__comment__send-main {
+        width: 100%;
+    }
+}

@@ -1,0 +1,157 @@
+/* Основний контейнер сторінки */
+.upload-writer {
+    width: 100%;
+    min-height: 80vh;
+    background-color: var(--code-bg);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 50px;
+}
+
+/* Заголовок сторінки */
+.upload-writer__title {
+    margin: 40px 100px 20px 100px;
+    font-family: "SanghaKali", serif;
+    color: var(--text);
+    font-size: 2.2rem;
+    text-shadow: 0 0 10px var(--border);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+}
+
+/* Основна форма */
+.upload-writer__form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 0 100px;
+    background-color: rgba(255, 255, 255, 0.02);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* Групування мітки та поля */
+.upload-writer__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.upload-writer__field label {
+    font-family: "Memory", serif;
+    color: var(--accent);
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px var(--border);
+}
+
+/* Стилізація текстових інпутів та дати */
+.upload-writer__field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    background-color: var(--accent-bg);
+    border-right: 2px solid var(--accent-border);
+    border-bottom: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text);
+    font-family: "Memory", serif;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Специфічні стилі для календаря (input type="date") */
+/* Стилізація іконки календаря */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    /* Колір #A0735E (приблизно) за допомогою фільтрів */
+    filter: invert(56%) sepia(12%) saturate(1315%) hue-rotate(331deg) brightness(89%) contrast(83%);
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px;
+    transition: transform 0.2s ease;
+}
+
+/* Ефект при наведенні */
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    transform: scale(1.1);
+    background-color: rgba(160, 115, 94, 0.1); /* Легкий підсвіт фону */
+}
+
+/* Блок кнопок */
+.upload-writer__actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Кнопка підтвердження (Створити/Зберегти) */
+.upload-writer__submit-btn {
+    flex: 2;
+    padding: 15px;
+    background-color: var(--border);
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    font-family: "SanghaKali", serif;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.upload-writer__submit-btn:hover:not(:disabled) {
+    background-color: var(--accent);
+    color: var(--code-bg);
+    animation: glow-writer 1.5s infinite;
+    transform: translateY(-3px);
+}
+
+.upload-writer__submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+/* Кнопка скасування */
+.upload-writer__cancel-btn {
+    flex: 1;
+    padding: 15px;
+    background-color: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: "SanghaKali", serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Анімація сяйва */
+@keyframes glow-writer {
+    0% { box-shadow: 0 0 5px var(--accent-bg); }
+    50% { box-shadow: 0 0 15px var(--accent), 0 0 30px var(--accent-bg); }
+    100% { box-shadow: 0 0 5px var(--accent-bg); }
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .upload-writer__title,
+    .upload-writer__form {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .upload-writer__title {
+        font-size: 1.6rem;
+    }
+
+    .upload-writer__actions {
+        flex-direction: column;
+    }
+
+    .upload-writer__submit-btn {
+        width: 100%;
+    }
+}

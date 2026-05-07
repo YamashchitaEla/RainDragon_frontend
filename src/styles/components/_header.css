@@ -1,0 +1,193 @@
+.header{
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 30px 5px 30px;
+
+    background-color: var(--border);
+    border-bottom: 2px solid var(--accent-border);
+
+    animation: dropFromTop 0.6s ease-out;
+}
+
+@keyframes dropFromTop {
+    from {
+        transform: translateY(-80px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.header__logo{
+    width: fit-content;
+}
+
+.header__logo-image{ 
+    width: 150px;
+}
+
+.header .user-icon{
+    display: flex;
+    width: 150px;
+    height: fit-content;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.header .fa-solid {
+    font-size: 2rem;
+    color: var(--code-bg);
+    transition: color 0.30s ease, filter 0.30s ease;
+}
+
+@keyframes glowIcon {
+    0% {
+        box-shadow: 0 0 5px var(--code-bg)
+    }
+
+    50% {
+        box-shadow: 0 0 20px var(--code-bg), 0 0 40px var(--code-bg);
+    }
+
+    100% {
+        box-shadow: 0 0 5px var(--code-bg);
+    }
+}
+
+.header .fa-solid:hover {
+    color: var(--bg);
+    animation: glowIcon 1.5s infinite;
+    transition: background-color 0.30s ease, filter 0.30s ease;
+}
+
+.header .fa-solid:active {
+    color: var(--border);
+    animation-play-state: paused;
+    transition-duration: 0s;
+}
+
+.header nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px var(--code-bg)
+    }
+
+    50% {
+        box-shadow: 0 0 20px var(--code-bg), 0 0 40px var(--code-bg);
+    }
+
+    100% {
+        box-shadow: 0 0 5px var(--code-bg);
+    }
+}
+
+.header__nav-link{
+    padding: 15px 25px 15px 25px;
+    margin: 0 20px 0 20px;
+    font-size: clamp(14px, 2.4vw, 18px);
+
+    background-color: var(--border);
+    border-radius: 4px;
+
+    color: var(--text);
+    font-family: "SanghaKali", 'Times New Roman', Times, serif;
+    text-decoration: none;
+    transition: background-color 0.30s ease, filter 0.30s ease;
+}
+
+.header__nav-link:hover{
+    background-color: var(--bg);
+    animation: glow 1.5s infinite;
+    color: var(--accent);
+    transition: background-color 0.30s ease, filter 0.30s ease;
+}
+
+.header__nav-link:active{
+    background-color: var(--border);
+    color: var(--code-bg);
+    animation-play-state: paused;
+    transition-duration: 0s;
+}
+
+/* Сховати гамбургер на великих екранах */
+.hamburger {
+    position: relative;
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--code-bg);
+    z-index: 1000;
+}
+
+/* Адаптивність для малих екранів */
+@media screen and (max-width: 768px) {
+    .header__nav {
+        position: fixed;
+        left: -250px; /* сховане за межами екрана */
+        top: 0;
+        height: 100%;
+        width: 250px;
+        display: flex;
+        background-color: var(--accent-bg);
+        border-right: 2px solid var(--accent-border);
+        backdrop-filter: blur(10px);
+        border-radius: 0 4px 4px 0;
+        flex-direction: column;
+        padding-top: 15px;
+        gap: 20px;
+
+        /* анімація коли змінюється властивість left */
+        transition: left 0.3s ease;
+        z-index: 999;
+    }
+
+    .header__nav.open {
+        left: 0; /* коли відкрито */
+    }
+
+    .header__nav-link {
+        margin: 0;
+        padding: 15px 25px;
+        font-size: clamp(14px, 2.4vw, 18px);
+
+        background-color: var(--border);
+        border-radius: 4px;
+
+        color: var(--text);
+        font-family: "SanghaKali", 'Times New Roman', Times, serif;
+        text-decoration: none;
+        transition: background-color 0.30s ease, filter 0.30s ease;
+    }
+
+    .header__nav-link:hover{
+        background-color: var(--bg);
+        animation: glow 1.5s infinite;
+        color: var(--accent);
+        transition: background-color 0.30s ease, filter 0.30s ease;
+    }
+
+    .header__nav-link:active{
+        background-color: var(--border);
+        color: var(--code-bg);
+        animation-play-state: paused;
+        transition-duration: 0s;
+    }
+
+    .hamburger {
+        display: flex; /* показати кнопку */
+    }
+
+    .header nav {
+        display: flex; /* щоб flex-direction працював */
+    }
+}

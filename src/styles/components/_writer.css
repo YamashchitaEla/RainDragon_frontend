@@ -1,0 +1,154 @@
+.author-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--code-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+.author-header {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+    margin: 40px 100px 20px 100px;
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.author-header__avatar {
+    width: 200px;
+    height: 280px; /* Книжковий формат для фото автора */
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.author-header__info {
+    flex: 1;
+}
+
+.author-header__name {
+    font-family: "SanghaKali", serif;
+    color: var(--text);
+    font-size: 2.8rem;
+    margin: 0 0 15px 0;
+    text-shadow: 0 0 10px var(--border);
+}
+
+.author-header__details {
+    margin-bottom: 20px;
+    font-family: "Memory", serif;
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.author-header__details i {
+    margin-right: 8px;
+    color: var(--border);
+}
+
+.page-writer__admin-controls {
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+/* Загальний стиль для маленьких кнопок керування */
+.page-writer__control-btn {
+    border-width: 0px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background-color: var(--border);
+    padding: 3px 3px 3px 3px;
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.30s ease, filter 0.30s ease;
+}
+
+.page-writer__control-btn:hover {
+    transform: scale(1.1);
+}
+
+.page-writer__control-btn--edit:hover,
+.page-writer__control-btn--delete:hover {
+    background-color: var(--bg);
+    color: var(--accent);
+    animation: glow 1.5s infinite;
+    transform: scale(1.05);
+    transition: background-color 0.30s ease, filter 0.30s ease;
+}
+
+.page-writer__control-btn--edit:active,  
+.page-writer__control-btn--delete:active {
+    transform: scale(0.95);
+    background-color: var(--border);
+    color: var(--code-bg);
+    animation-play-state: paused;
+    transition-duration: 0s;
+}
+
+.author-content {
+    margin: 20px 100px;
+}
+
+.author-content__title {
+    width: 100%;
+    font-family: "SanghaKali", serif;
+    color: var(--text);
+    font-size: 1.8rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 5px var(--border);
+}
+
+.author-content__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: flex-start;
+}
+
+.author-content__empty {
+    font-family: "SanghaKali", serif;
+    margin: 50px 100px;
+    padding: 40px;
+    text-align: center;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+/* Адаптивність */
+@media (max-width: 992px) {
+    .author-header {
+        margin: 20px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .author-header__avatar {
+        width: 180px;
+        height: 240px;
+    }
+
+    .author-content {
+        margin: 20px;
+    }
+
+    .author-content__list {
+        justify-content: center;
+    }
+}
